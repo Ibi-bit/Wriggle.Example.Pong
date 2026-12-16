@@ -11,10 +11,14 @@ public sealed class TitleScene : Scene
     private const float Width = 800f;
     private const float Height = 600f;
 
+    private bool _quitBound;
+
     public override void OnEnter()
     {
         Controller.Rebind("start", InputBinding.Keyboard(KeyboardKey.Space));
-        Controller.Rebind("quit", InputBinding.Keyboard(KeyboardKey.Escape));
+        // Bound once: rebinding while Esc is still held would count as a new press and quit.
+        if (!_quitBound) Controller.Bind("quit", InputBinding.Keyboard(KeyboardKey.Escape));
+        _quitBound = true;
     }
 
     public override void Update(float dt)
